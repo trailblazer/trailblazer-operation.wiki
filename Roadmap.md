@@ -4,7 +4,23 @@
 result = Operation.(params: params, **)
 ```
 
+## Dependency Injection
+
+`Operation` supports dependency injection and auto-injection.
+
+```ruby
+result = Operation.(params: params, "policy.create" => Comment::Policy::Create)
+```
+
 ## auto_inject
+
+`Operation` supports [auto_inject](https://github.com/dry-rb/dry-auto_inject).
+
+```ruby
+class Create < Trailblazer::Operation
+  include AutoInject[:user_repository]
+end
+```
 
 ## Result Object
 
@@ -20,3 +36,9 @@ result = Operation.(params: params, **)
 
 * HTTP status/redirect/bodys for document APIs (similar to responders work in Rails).
 * Serialize the outbound document using a configured representer (or serializer).
+
+Goal of endpoints is to have generic handling code that is neither coupled to `Trailblazer::Operation` nor to a specific infrastructure framework.
+
+## Transaction 
+
+`Operation` integrates dry-transaction with a nice slim API for transactions in the operation.
