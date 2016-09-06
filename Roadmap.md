@@ -34,6 +34,24 @@ The operation in Trailblazer 1.2 returns a `Result` object that is compatible wi
 result = Operation.(params: params, **)
 ```
 
+```ruby
+res = matcher.(result) do |m|
+  m.success do |v|
+    "Yay: #{v}"
+  end
+
+  m.failure :not_found do |v|
+    "Oops, not found: #{v}"
+  end
+
+  m.failure do |v|
+    "Boo: #{v}"
+  end
+end
+```
+
+Standard `Case`s are provided.
+
 ## Endpoint
 
 `Endpoint`s can be hooked to routes in the infrastructure framework (e.g. Rails or Hanami-router). The provide generic logic such as
