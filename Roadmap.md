@@ -4,6 +4,10 @@
 result = Operation.(params: params, **)
 ```
 
+## Model/Contract
+
+Both `model` and `contract` are *not* included per default. 
+
 ## Dependency Injection
 
 `Operation` supports dependency injection and auto-injection.
