@@ -64,3 +64,10 @@ Goal of endpoints is to have generic handling code that is neither coupled to `T
 ## Transaction 
 
 `Operation` integrates dry-transaction with a nice slim API for transactions in the operation.
+
+
+# 2.0
+
+## Deserializtion
+
+Make it possible to separate deserialization and validation. Make deserializer a separate step that builds the virtual object graph, then run arbitrary validations on it.
